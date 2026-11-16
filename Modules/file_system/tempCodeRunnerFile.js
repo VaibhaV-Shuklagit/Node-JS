@@ -1,0 +1,1 @@
+fs.unlinkSync("./copy.txt");
