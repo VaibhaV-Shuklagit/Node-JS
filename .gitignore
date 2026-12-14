@@ -2,3 +2,6 @@ node_modules/
 *.log 
 log.txt 
 .env
+.postman
+postman
+.
