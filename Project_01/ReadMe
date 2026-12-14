@@ -1,3 +1,6 @@
 In this project we are going to build a small Restful API using express
 
 HTTP methods like POST, PATCH AND DELETE were tested through Postman
+
+In this Project we are using an inbuilt middleware to convert the URL-encoded form data sent from client site into a standard JavaScript object so we can use that data for further operations
+

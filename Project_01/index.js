@@ -7,7 +7,20 @@ import fs from 'fs';
 const app = express();
 const PORT = 8000;
 
-app.use(express.urlencoded({extended: false}));
+// Middleware handles the req and res operations between the client and sever sides
+
+app.use(express.urlencoded({extended: false})); // Inbuilt - Middleware
+
+// app.use((req, res, next) => {
+// res.send("Request Rejected !!"); // middlewares can even let or stop req from going to server side or next middleware
+                                    // as we here we didn't provide any next(), then the req will never reach to further routes or middlewares
+// });
+app.use((req, res, next) => {
+  fs.appendFile("log.txt", `${Date.now()}: ${req.method}: ${req.path}`, (err, data)=>
+    {
+      next(); // to call next middleware in the stack or to call route where the req has been sent 
+    });
+});
 
 // Sending HTML data directly (SSR)
 app.get("/users", (req, res) => {
