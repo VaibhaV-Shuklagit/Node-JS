@@ -44,9 +44,10 @@ app
     const user = users.find((user) => user.id === id);
     
     if (!user) {
-      return res.status(404).json({ error: "User not found" });
+      return res.status(404).json({ error: "User not found" }); // sending the status code as well
     }
-    
+      res.setHeader("X-MyName", "Vaibhav Shukla"); // Custom Header
+      // Always add X to custom headers
     return res.json(user);
   })
   .patch((req, res) => {
