@@ -8,6 +8,10 @@ export async function handleGenerateNewShortURL(req, res)
     if(!body.url) return res.status(400).json({error : "URL required..."});
     const shortID = shortid();
     
+    const formattedUrl = /^https?:\/\//i.test(url.trim())
+      ? url.trim()
+      : `https://${url.trim()}`;
+      
     const existingEntry = await URL.findOne({ redirectURL: formattedUrl });
    if (existingEntry) {
    return res.redirect(`/home?id=${existingEntry.shortId}`);
